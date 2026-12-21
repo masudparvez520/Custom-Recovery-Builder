@@ -40,7 +40,10 @@ on:
         description: (Optional) Additional "FOX_" flags for build can be added here
         required: false
 
-jobs:
+permissions:
+  contents: write
+  
+  jobs:
   build:
     if: github.event.repository.owner.id == github.event.sender.id
     runs-on: ubuntu-22.04
