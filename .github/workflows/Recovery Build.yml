@@ -73,8 +73,8 @@ jobs:
     - name: Prepare the build environment
       run: |
         sudo apt install git aria2 -y
-        git clone https://gitlab.com/OrangeFox/misc/scripts
-        cd scripts
+        git clone https://gitlab.com/OrangeFox/misc/scripts ofox-scripts
+        cd ofox-scripts
         sudo bash setup/android_build_env.sh
 
     - name: Sync OrangeFox sources and minimal manifest
