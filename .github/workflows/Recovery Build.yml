@@ -148,7 +148,19 @@ jobs:
         lunch twrp_${{ inputs.DEVICE_NAME }}-eng && mka $(tr -d _ <<< ${{ inputs.BUILD_TARGET }})image
       working-directory: fox_${{ inputs.MANIFEST_BRANCH }}
 
-    - name: Upload to Release
+    - name: Verify ZIP target devices
+        run: |
+          set -euxo pipefail
+          cd fox_${{ inputs.MANIFEST_BRANCH }}/out/target/product/${{ inputs.DEVICE_NAME }}
+          ls -lh *.zip *.img
+          ZIP=$(ls OrangeFox*.zip | head -n1)
+          unzip -l "$ZIP"
+          unzip -p "$ZIP" META-INF/com/google/android/updater-script > /tmp/updater-script
+          cat /tmp/updater-script
+          for d in stone sunstone moonstone gemstone; do grep -w "$d" /tmp/updater-script; done
+          strings boot.img | grep -m1 'Linux version' || true
+          echo TARGET_DEVICES_VERIFIED=stone,sunstone,moonstone,gemstone
+      - name: Upload to Release
       uses: softprops/action-gh-release@4634c16e79c963813287e889244c50009e7f0981
       with:
         files: |
