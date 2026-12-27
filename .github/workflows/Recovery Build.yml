@@ -137,7 +137,7 @@ jobs:
           cp -v out/arch/arm64/boot/dtb.img "$DEST/dtb.img"
           cp -v out/arch/arm64/boot/dtbo.img "$DEST/dtbo.img"
           ls -lh "$DEST"
-          echo Vedraj latest kernel installed; banner merged-fstab nano target-devices unchanged
+          echo Vedraj latest kernel installed banner- merged-fstab nano target-devices unchanged
     - name: Build it
       run: |
         set +e
