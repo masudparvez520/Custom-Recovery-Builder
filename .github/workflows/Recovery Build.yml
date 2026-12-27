@@ -130,7 +130,6 @@ jobs:
           make -j$(nproc --all) $ARGS KCFLAGS=-Wno-error > /tmp/kernel.log 2>&1 || (grep -i error /tmp/kernel.log | head -n 100; tail -n 100 /tmp/kernel.log; exit 1)
           tail -n 20 /tmp/kernel.log
           echo kernel-build-ok #config
-          make -j$(nproc --all) $ARGS
           ls -lh out/arch/arm64/boot/Image out/arch/arm64/boot/dtb.img out/arch/arm64/boot/dtbo.img
           strings out/arch/arm64/boot/Image | grep -m1 'Linux version' || true
           DEST="${GITHUB_WORKSPACE}/fox_${{ inputs.MANIFEST_BRANCH }}/${{ inputs.DEVICE_PATH }}/prebuilt/stone"
