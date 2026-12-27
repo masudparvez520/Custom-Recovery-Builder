@@ -114,6 +114,11 @@ jobs:
           sudo apt-get install -y clang lld llvm gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi bc bison flex libssl-dev libelf-dev
           git clone --depth=1 -b master https://github.com/gawasvedraj/kernel_xiaomi_stone kernel_vedraj
           cd kernel_vedraj
+          mkdir -p clang-aosp
+          curl -L https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main/clang-r522817.tar.gz -o clang.tar.gz
+          tar -xzf clang.tar.gz -C clang-aosp
+          export PATH="${GITHUB_WORKSPACE}/kernel_vedraj/clang-aosp/bin:$PATH"
+          clang --version
           echo VEDRAJ_KERNEL_COMMIT=$(git rev-parse HEAD)
           head -5 Makefile
           export ARCH=arm64 SUBARCH=arm64 KBUILD_BUILD_USER=masudparvez520 KBUILD_BUILD_HOST=github-actions
