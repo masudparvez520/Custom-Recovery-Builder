@@ -107,8 +107,8 @@ jobs:
       working-directory: fox_${{ inputs.MANIFEST_BRANCH }}
 
     - name: Build Vedraj latest kernel
-        if: inputs.DEVICE_NAME == 'stone'
-        run: |
+      if: inputs.DEVICE_NAME == 'stone'
+      run: |
           set -euxo pipefail
           sudo apt-get update
           sudo apt-get install -y clang lld llvm gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi bc bison flex libssl-dev libelf-dev
@@ -149,7 +149,7 @@ jobs:
       working-directory: fox_${{ inputs.MANIFEST_BRANCH }}
 
     - name: Verify ZIP target devices
-        run: |
+      run: |
           set -euxo pipefail
           cd fox_${{ inputs.MANIFEST_BRANCH }}/out/target/product/${{ inputs.DEVICE_NAME }}
           ls -lh *.zip *.img
