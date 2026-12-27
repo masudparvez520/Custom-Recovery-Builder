@@ -127,6 +127,9 @@ jobs:
           grep -E 'CONFIG_EROFS_FS|CONFIG_CPU_FREQ_GOV_PERFORMANCE' out/.config || true
           ./scripts/config --file out/.config --enable CONFIG_CPU_FREQ_GOV_PERFORMANCE || true
           make $ARGS olddefconfig
+          make -j$(nproc --all) $ARGS KCFLAGS=-Wno-error > /tmp/kernel.log 2>&1 || (grep -i error /tmp/kernel.log | head -n 100; tail -n 100 /tmp/kernel.log; exit 1)
+          tail -n 20 /tmp/kernel.log
+          echo kernel-build-ok #config
           make -j$(nproc --all) $ARGS
           ls -lh out/arch/arm64/boot/Image out/arch/arm64/boot/dtb.img out/arch/arm64/boot/dtbo.img
           strings out/arch/arm64/boot/Image | grep -m1 'Linux version' || true
