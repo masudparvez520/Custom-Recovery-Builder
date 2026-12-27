@@ -162,9 +162,9 @@ jobs:
           ls -lh *.zip *.img
           ZIP=$(ls OrangeFox*.zip | head -n1)
           unzip -l "$ZIP"
-          unzip -p "$ZIP" META-INF/com/google/android/updater-script > /tmp/updater-script
-          cat /tmp/updater-script
-          for d in stone sunstone moonstone gemstone; do grep -w "$d" /tmp/updater-script; done
+          unzip -p "$ZIP" META-INF/com/google/android/update-binary > /tmp/update-binary
+          cat /tmp/update-binary
+          for d in stone sunstone moonstone gemstone; do grep -w "$d" /tmp/update-binary; done
           strings boot.img | grep -m1 'Linux version' || true
           echo TARGET_DEVICES_VERIFIED=stone,sunstone,moonstone,gemstone
     - name: Upload to Release
