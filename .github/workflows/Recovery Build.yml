@@ -152,6 +152,7 @@ jobs:
         else
           echo "No additional commands specified."
         fi
+        rm -rf out
         lunch twrp_${{ inputs.DEVICE_NAME }}-eng && mka $(tr -d _ <<< ${{ inputs.BUILD_TARGET }})image
       working-directory: fox_${{ inputs.MANIFEST_BRANCH }}
 
